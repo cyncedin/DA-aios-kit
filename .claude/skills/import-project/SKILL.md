@@ -9,11 +9,19 @@ Why this exists: a project in ChatGPT or Claude only knows itself and lives insi
 
 ## Step 1: collect (one project at a time)
 
-Ask which project to import, then guide the user to get its content out. Explain in simple steps:
+Ask which project to import. Then offer the quick way first.
 
-- **Instructions:** In ChatGPT or Claude, open the project, open its instructions (custom instructions / project instructions), copy everything and paste it here.
-- **Files:** Download the project's files (PDFs, docs, images) and drag them into the `inbox/` folder. Or paste the text directly.
-- **Important chats (optional):** If a chat in the project holds decisions or a finished text, copy the useful part and paste it here.
+**Quick way: the old project packs itself.** The user sends this sentence inside the old project (Claude project or ChatGPT project):
+
+> «Φτιάξε μου ένα ZIP για download με: τις οδηγίες αυτού του project σε `instructions.md`, κάθε αρχείο του project knowledge ως ξεχωριστό αρχείο, ένα `summary.md` με ό,τι έχουμε αποφασίσει στα chats, και ένα `files.md` με τη λίστα όλων των αρχείων του project. Αν κάποιο αρχείο δεν το βλέπεις ολόκληρο, γράψ' το στο `files.md`.»
+
+In Claude this needs "Code execution and file creation" turned on (Settings > Capabilities). The user downloads the ZIP and drags it into `inbox/`. Unzip it, then **check it against `files.md`**: every listed file present, nothing marked incomplete. The model may not see all files of a large project in full. For anything missing or incomplete, ask the user to drag the original file into `inbox/`. Treat `summary.md` as unverified: mark facts from it "from project summary, please check" until the user confirms.
+
+**Manual way (if no ZIP comes back):**
+
+- **Instructions:** open the project, open its instructions (custom instructions / project instructions), copy everything and paste it here.
+- **Files:** drag the project's files (PDFs, docs, images) into `inbox/`, or paste the text directly. The originals are usually on the computer or in Drive.
+- **Important chats (optional):** copy the useful part of a chat with decisions or a finished text and paste it here.
 
 Save everything immediately, unchanged, to `inbox/<YYYY-MM-DD>-<project-slug>/` (instructions as `instructions.md`, pasted text as `notes.md`). Get the real date from the clock or shell. This raw copy is the safety net.
 
